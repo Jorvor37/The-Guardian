@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>The Guardian — Research Workspace</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/memory.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside class="rail" aria-label="Primary navigation">
+    <div class="brand-mark">G</div>
+    <button class="nav active" data-page="overview" aria-label="Experiment overview" title="Overview">▦</button>
+    <button class="nav" data-page="memory" aria-label="Feedback loop and prompt memory" title="Prompt memory">↻</button>
+    <button class="nav" data-page="system" aria-label="System and requirements" title="System">⚙</button>
+    <div class="rail-bottom"><span class="local-dot"></span><span>Local</span></div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">THE GUARDIAN <span class="slash">/</span> SECURITY RESEARCH</div>
+        <h1 id="page-title">Experiment overview</h1>
+      </div>
+      <div class="top-actions">
+        <span class="host-pill"><span class="local-dot"></span> Loopback only</span>
+        <span id="connection" class="status-pill pending">Connecting</span>
+      </div>
+    </header>
+
+    <section id="page-overview" class="page">
+      <div class="notice warn" role="status">
+        <span class="notice-icon">!</span>
+        <div><strong>Research runs are currently blocked at preflight.</strong><span> Docker, reviewed executable case suites, and an isolated runner are not available. TokenMeter is integrated; provider access and requested model identities remain unverified.</span></div>
+      </div>
+
+      <div class="layout two-col">
+        <section class="panel setup-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CONFIGURE</div><h2>New experiment</h2></div><span class="tag">Draft</span></div>
+          <label class="field-label" for="application">Application profile</label>
+          <select id="application"><option value="juice-shop-v20.2.0">OWASP Juice Shop · v20.2.0</option></select>
+          <div class="inline-status"><span class="dot green"></span><span>Source commit pinned</span><code>5658473</code></div>
+          <label class="field-label" for="method">Method</label>
+          <select id="method">
+            <option value="unmodified">Unmodified baseline</option>
+            <option value="non_ai">Non-AI repair</option>
+            <option value="single_pass_ai">Single-pass AI repair</option>
+            <option value="iterative_ai" selected>Iterative AI repair</option>
+          </select>
+          <label class="field-label" for="model">Model profile</label>
+          <select id="model">
+            <optgroup label="GPT · Codex subscription login">
+              <option value="codex:gpt-6-astra">GPT-6 Astra · gpt-6-astra (unverified)</option>
+              <option value="codex:gpt-6-luna">GPT-6 Luna · gpt-6-luna (unverified)</option>
+            </optgroup>
+            <optgroup label="Claude · Claude Code subscription login">
+              <option value="claude:claude-opus-5-5" disabled>Claude Opus 5.5 · unavailable</option>
+              <option value="claude:claude-sonnet-5-5" disabled>Claude Sonnet 5.5 · unavailable</option>
+              <option value="claude:claude-haiku-5-5" disabled>Claude Haiku 5.5 · unavailable</option>
+            </optgroup>
+            <optgroup label="Qwen · local Ollama">
+              <option value="ollama:Qwen/Qwen2.5-14B-Instruct" disabled>Qwen2.5 14B Instruct · not installed</option>
+              <option value="ollama:Qwen/Qwen2.5-Coder-14B-Instruct" disabled>Qwen2.5 Coder 14B · not installed</option>
+              <option value="ollama:Qwen3-30B-A3B" disabled>Qwen3 30B A3B · not installed</option>
+            </optgroup>
+          </select>
+          <div id="model-status" class="helper">Checking provider availability…</div>
+          <div class="helper tiny">Access and effort settings are requested profile values; they have not been verified by a live invocation.</div>
+          <div class="settings-grid">
+            <div><span class="label-muted">Repetitions</span><strong>3</strong><small>Independent runs</small></div>
+            <div><span class="label-muted">Repair limit</span><strong>12 hours</strong><small>Confirmed user setting</small></div>
+            <div><span class="label-muted">Candidates</span><strong>Up to 3</strong><small>Proposed iterative default</small></div>
+            <div><span class="label-muted">Local tokens</span><strong>120,000</strong><small>TokenMeter gate; aggregate overshoot possible</small></div>
+            <div><span class="label-muted">Final evaluation</span><strong>10 minutes</strong><small>Proposed separate allowance</small></div>
+          </div>
+          <button id="preflight" class="button secondary full">Check research readiness</button>
+          <button id="start-research" class="button primary full">Create research run</button>
+          <p class="helper tiny">A blocked run is saved as a preflight failure. No provider or target is invoked.</p>
+        </section>
+
+        <section class="panel run-panel">
+          <div class="panel-heading"><div><div class="eyebrow">ACTIVE WORK</div><h2>Run status</h2></div><span id="active-status" class="tag neutral">No active run</span></div>
+          <div id="selected-run" class="selected-run empty-state">
+            <div class="empty-icon">◷</div><strong>No run selected</strong><span>Create a research run or run the controller demo to see persisted activity here.</span>
+          </div>
+          <div class="stage-list" aria-label="Workflow stages">
+            <div class="stage"><span class="stage-index">1</span><div><strong>Preflight</strong><small>Target, requirements, tools, limits</small></div><span class="stage-state">Waiting</span></div>
+            <div class="stage"><span class="stage-index">2</span><div><strong>Confirm finding</strong><small>Baseline exploit and evidence</small></div><span class="stage-state">Waiting</span></div>
+            <div class="stage"><span class="stage-index">3</span><div><strong>Repair and validate</strong><small>Development gate and candidate</small></div><span class="stage-state">Waiting</span></div>
+            <div class="stage"><span class="stage-index">4</span><div><strong>Held-out evaluation</strong><small>Independent protected checks</small></div><span class="stage-state">Waiting</span></div>
+            <div class="stage"><span class="stage-index">5</span><div><strong>Human review</strong><small>Hash-bound approval before merge</small></div><span class="stage-state">Waiting</span></div>
+          </div>
+          <div id="preflight-result" class="preflight-result" hidden></div>
+        </section>
+      </div>
+
+      <div class="layout three-col metric-row">
+        <section class="panel mini-panel"><div class="eyebrow">SECURITY FINDINGS</div><strong class="big-muted">No data</strong><span>No executable cases are configured.</span></section>
+        <section class="panel mini-panel"><div class="eyebrow">FUNCTIONAL CHECKS</div><strong class="big-muted">No data</strong><span>Requirement checks need researcher review.</span></section>
+        <section class="panel mini-panel"><div class="eyebrow">RESOURCE ACCOUNTING</div><strong class="big-muted">Fixture-tested</strong><span>TokenMeter is integrated; no live research usage is recorded.</span></section>
+      </div>
+
+      <div class="layout two-col lower-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">RECENT RUNS</div><h2>Run history</h2></div><div class="export-actions"><button class="text-button" id="export-json">JSON</button><button class="text-button" id="export-csv">CSV</button><button class="text-button" id="export-report">Report</button></div></div>
+          <div id="run-list" class="run-list"><div class="empty-row">No runs have been saved.</div></div>
+        </section>
+        <section class="panel activity-panel">
+          <div class="panel-heading"><div><div class="eyebrow">EVENT LOG</div><h2>Activity</h2></div><span id="activity-count" class="tag neutral">0 events</span></div>
+          <div id="activity" class="activity-list"><div class="empty-row">Select a run to view its durable event history.</div></div>
+        </section>
+      </div>
+      <div class="demo-strip"><div><strong>Controller plumbing demo</strong><span>Synthetic only. Exercises persistence, event replay, and Stop behavior without accessing a target or model.</span></div><button id="start-demo" class="button demo">Run synthetic demo</button></div>
+    </section>
+
+    <section id="page-memory" class="page" hidden>
+      <div class="notice info"><span class="notice-icon">i</span><div><strong>Prompt memory versions researcher drafts.</strong><span> No provider invocations or agent-generated revisions are recorded in this build. Stable policy and limits cannot be edited here.</span></div></div>
+      <div class="layout two-col memory-grid">
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">STARTING INSTRUCTIONS</div><h2>Draft repair guidance</h2></div><span class="tag">New version on save</span></div>
+          <p class="body-copy">This text is saved locally as a draft. It is not sent during the synthetic token-meter check; no research agent is invoked.</p>
+          <textarea id="instruction-draft" rows="12" maxlength="20000" aria-label="Starting instruction draft"></textarea>
+          <label class="field-label" for="draft-reason">Revision reason</label>
+          <input id="draft-reason" type="text" maxlength="500" placeholder="What changed and why?">
+          <div class="form-footer"><span id="draft-status" class="helper">Loading draft…</span><button id="save-draft" class="button primary">Save new version</button></div>
+          <div class="draft-history-block"><h3 class="subheading">Draft revision history</h3><div id="draft-history" class="draft-history"></div></div>
+          <div class="policy-box"><strong>Immutable experiment policy</strong><span>Requirements, target boundaries, protected paths, budgets, evaluator rules, and Git approval rules stay separate from repair guidance.</span></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">SELECTED RUN</div><h2>Agent feedback timeline</h2></div><span id="memory-run" class="tag neutral">No run selected</span></div>
+          <div id="memory-timeline" class="timeline empty-state"><div class="empty-icon">↻</div><strong>No agent revisions</strong><span>Agent generated changes, development feedback, and case provenance require a real repair run.</span></div>
+          <div class="evidence-list">
+            <div><span class="evidence-icon">⌁</span><div><strong>Confirmed findings</strong><small>No confirmed findings recorded</small></div></div>
+            <div><span class="evidence-icon">⌘</span><div><strong>Development-test failures</strong><small>No development test results recorded</small></div></div>
+            <div><span class="evidence-icon">▤</span><div><strong>Patch and report links</strong><small>No candidate artifacts recorded</small></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-system" class="page" hidden>
+      <div class="layout two-col">
+        <section class="panel"><div class="panel-heading"><div><div class="eyebrow">APPLICATION</div><h2>Target profile</h2></div><span id="target-status" class="tag warn-tag">Source pinned</span></div>
+          <dl id="profile-details" class="detail-list"></dl>
+          <h3 class="subheading">Requirements · v1 draft</h3><div id="requirements" class="requirement-list"></div>
+        </section>
+        <section class="panel"><div class="panel-heading"><div><div class="eyebrow">CAPABILITY CHECK</div><h2>Local services</h2></div><button id="refresh-providers" class="text-button">Refresh</button></div><div id="provider-list" class="provider-list"></div>
+          <div class="policy-box warning-box"><strong>Unverified boundaries</strong><span>Docker isolation, protected evaluation access controls, Git review, held-out suites, provider authentication, and live model usage remain unverified. The token-meter fixture uses fabricated counts and is not a research result.</span></div>
+        </section>
+      </div>
+      <section class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">TOKEN-METER INTEGRATION</div><h2>Local pipeline check</h2></div><span id="token-meter-status-tag" class="tag neutral">Checking</span></div>
+        <p class="body-copy">Runs Guardian → the existing TokenMeter Qwen adapter → the repository’s loopback stand-in server → the TokenMeter SQLite ledger → Guardian’s saved run record.</p>
+        <button id="token-meter-test" class="button secondary">Run synthetic end-to-end check</button>
+        <div class="policy-box warning-box"><strong>Fixture only</strong><span>The stand-in fabricates its token counts; they are not model usage or experimental results. The local Qwen path checks the budget before dispatch and caps output, then charges reported input after the reply, so aggregate overshoot is possible. Cloud adapters count usage without a hard per-run token limit.</span></div>
+        <div id="token-meter-status" class="helper" role="status">Checking TokenMeter and Python runtime…</div>
+        <div id="token-meter-latest" class="provider-card" hidden></div>
+        <h3 class="subheading">Recent synthetic checks</h3>
+        <div id="token-meter-history" class="provider-list"><div class="empty-row">No token-meter fixture checks have been run.</div></div>
+      </section>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

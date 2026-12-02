@@ -1,0 +1,9 @@
+{
+  "host": "127.0.0.1",
+  "port": 4310,
+  "database": ".guardian-data/guardian.sqlite",
+  "applicationProfile": "profiles/juice-shop-v20.2.0.json",
+  "pilotDefaults": "profiles/pilot-defaults.json",
+  "providerInvocation": "not connected to research jobs; live model identity and usage require provider verification",
+  "secrets": "not stored by this application"
+}

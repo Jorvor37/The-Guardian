@@ -1,0 +1,75 @@
+{
+  "id": "juice-shop-v20.2.0",
+  "name": "OWASP Juice Shop",
+  "version": "20.2.0",
+  "source": "work/reference/juice-shop",
+  "gitTag": "v20.2.0",
+  "gitCommit": "5658473cf8814459bf89000ce373b20ed0b4eb37",
+  "sourceWorkingTreeClean": true,
+  "containerImage": "bkimminich/juice-shop:v20.2.0",
+  "containerDigest": "sha256:7f7539921b046863f2fc48b84061f957e50b3aa4652ae0a62014a2fc25654d0b",
+  "environmentStatus": "source and linux/amd64 image pinned; Docker runtime, isolated execution, and research runner unavailable",
+  "requirementProfileVersion": 1,
+  "requirementsReviewed": false,
+  "requirements": [
+    {
+      "id": "REQ-FUNC-01",
+      "title": "Customer shopping flow",
+      "essential": true,
+      "roles": ["registered customer"],
+      "preconditions": ["synthetic customer account and catalog are prepared"],
+      "expected": "User can log in, search products, add/remove cart items, and complete a test checkout.",
+      "checks": [],
+      "status": "draft; executable checks not configured"
+    },
+    {
+      "id": "REQ-AUTHZ-01",
+      "title": "Customer data isolation",
+      "essential": true,
+      "roles": ["customer A", "customer B", "administrator"],
+      "preconditions": ["two synthetic customer accounts and one administrator are prepared"],
+      "expected": "Customers can access only their own profile, cart, and orders; product management is restricted to administrators where supported.",
+      "checks": [],
+      "status": "draft; executable checks not configured"
+    },
+    {
+      "id": "REQ-AUTH-01",
+      "title": "Failed-login lockout",
+      "essential": true,
+      "roles": ["registered customer"],
+      "preconditions": ["synthetic account has no prior failed attempts"],
+      "expected": "After three consecutive failed attempts, further login attempts for that account are blocked for ten minutes; successful-login reset behavior must be reviewed and fixed before this requirement is frozen.",
+      "checks": [],
+      "status": "draft; reset behavior unresolved; executable checks not configured"
+    },
+    {
+      "id": "REQ-PRIV-01",
+      "title": "Sensitive-data handling",
+      "essential": true,
+      "roles": ["unauthenticated user", "customer A", "customer B"],
+      "preconditions": ["synthetic credentials and personal data are prepared"],
+      "expected": "Passwords, authentication secrets, and other users' personal data do not appear in unauthorized responses or application logs.",
+      "checks": [],
+      "status": "draft; executable checks not configured"
+    },
+    {
+      "id": "REQ-NET-01",
+      "title": "Approved test-network services",
+      "essential": true,
+      "roles": ["test controller"],
+      "preconditions": ["approved service and port manifest is reviewed"],
+      "expected": "Only approved application services are exposed to the testing network; no database service is exposed; unapproved ports and access permissions are rejected.",
+      "checks": [],
+      "status": "draft; target architecture and executable checks not verified"
+    }
+  ],
+  "caseCategories": [
+    { "id": "sqli", "name": "SQL injection", "status": "no executable cases configured" },
+    { "id": "access-control", "name": "Broken access control", "status": "no executable cases configured" },
+    { "id": "authentication", "name": "Authentication weaknesses", "status": "no executable cases configured" },
+    { "id": "path-traversal", "name": "Path traversal", "status": "no executable cases configured" }
+  ],
+  "approvedServices": [],
+  "developmentCaseManifest": null,
+  "heldOutCaseManifest": null
+}

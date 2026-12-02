@@ -1,0 +1,14 @@
+.guardian-data/
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.sqlite
+*.sqlite-*
+*.db
+node_modules/
+.venv/
+**/__pycache__/
+*.pyc
+*.pyo

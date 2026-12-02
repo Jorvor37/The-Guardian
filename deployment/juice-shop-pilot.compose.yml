@@ -1,0 +1,21 @@
+name: guardian-juice-shop-pilot
+
+services:
+  target:
+    image: bkimminich/juice-shop@sha256:7f7539921b046863f2fc48b84061f957e50b3aa4652ae0a62014a2fc25654d0b
+    platform: linux/amd64
+    init: true
+    restart: "no"
+    networks:
+      - target
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    cpus: 2.0
+    mem_limit: 4g
+
+networks:
+  target:
+    internal: true

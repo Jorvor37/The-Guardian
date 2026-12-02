@@ -1,0 +1,29 @@
+{
+  "profileId": "pilot-v1",
+  "status": "proposed pilot defaults; not validated",
+  "confirmed": {
+    "repairTimeLimitHours": 12,
+    "repetitions": 3,
+    "concurrentExperiments": 1
+  },
+  "proposed": {
+    "singlePassCandidateLimit": 1,
+    "iterativeCandidateLimit": 3,
+    "localRepairTokenBudget": { "inputPlusOutput": 120000, "enforcement": "TokenMeter pre-call gate plus per-request output cap; input usage charged after reply, so aggregate overshoot is possible" },
+    "localContextTokens": 16384,
+    "localRequestInputCeilingTokens": 8192,
+    "localRequestOutputCeilingTokens": 8192,
+    "finalEvaluationMinutes": 10,
+    "qwen14b": { "temperature": 0.2, "topP": 0.9, "topK": 40 },
+    "qwen30bA3b": { "thinking": true, "temperature": 0.6, "topP": 0.95, "topK": 20 },
+    "localSeeds": [42, 43, 44],
+    "qwenRuntime": "Ollama",
+    "qwenQuantization": "Q4_K_M"
+  },
+  "notes": [
+    "Cloud token counts and model effort controls must be recorded only when returned or verified by the supported client; TokenMeter cloud adapters are monitoring-only for token limits.",
+    "A CLI timeout or process limit is not an aggregate token cap.",
+    "Qwen Q4_K_M artifacts are installed and Ollama metadata-verified; inference behavior and hardware allocation have not been verified.",
+    "Do not change this profile midway through a comparison."
+  ]
+}
