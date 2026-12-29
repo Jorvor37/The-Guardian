@@ -1,4 +1,4 @@
-param([ValidateSet('baseline','candidate')][string]$Variant)
+param([ValidateSet('baseline','candidate')][string]$Variant, [switch]$Final)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 $docker=Join-Path $env:LOCALAPPDATA 'Programs/DockerDesktop/resources/bin/docker.exe'
@@ -19,6 +19,16 @@ try {
     }
     if ($i -eq 60) {throw 'Application readiness timed out'}
     $PSNativeCommandUseErrorActionPreference=$true
+    if ($Final) {
+        $observed = Get-Content -Raw "$PSScriptRoot/final-checks.cjs" | & $docker exec -i $id /nodejs/bin/node -
+        $evidence = $observed | ConvertFrom-Json
+        $info = (& $docker inspect $id | ConvertFrom-Json)[0]
+        $evidence | Add-Member publishedPorts @($info.NetworkSettings.Ports.psobject.Properties | Where-Object Value | ForEach-Object Name)
+        $evidence | Add-Member privileged $info.HostConfig.Privileged
+        $evidence | Add-Member network $info.HostConfig.NetworkMode
+        $evidence | ConvertTo-Json -Depth 8 | Set-Content "$PSScriptRoot/final-$Variant.json"
+        return
+    }
     $result=Get-Content -Raw "$PSScriptRoot/functional-checks.cjs" | & $docker exec -i $id /nodejs/bin/node -
     $result | ConvertFrom-Json | ConvertTo-Json | Set-Content "$PSScriptRoot/$Variant.json"
     $result

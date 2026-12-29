@@ -1,7 +1,9 @@
+import { observeResources } from './resources.mjs';
+import { evaluate } from './final-review.mjs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { randomUUID } from 'node:crypto';
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 const execute = promisify(execFile);
 const model = 'qwen2.5-coder:14b-instruct-q4_K_M';
@@ -47,6 +49,7 @@ export function framework({root,dataDir,db,json,readBody}) {
     await git(r,'switch','-c','repair');
   }
   async function repair(r,first) {
+    const finishResources=observeResources();
     try {
       if(first) await prepare(r);
       const dir=folder(r), repo=join(dir,'repo');
@@ -81,16 +84,30 @@ export function framework({root,dataDir,db,json,readBody}) {
         copyFileSync(join(dir,'login.candidate.js'),join(repo,'login.js'));
         await git(r,'add','login.js');await git(r,'commit','--allow-empty','-m','Validate login query repair, attempt '+attempt.number);
         r.frozenAt=new Date().toISOString();
+        mark(r,'Final evaluation','Frozen candidate under independent code review and matched final checks.');
+        r.final=await evaluate(root,dir,attempt.seed);
+        r.resources=await finishResources();
+        if(!r.final.passed){mark(r,'Unresolved','Independent final evaluation requires investigation.');return}
         await git(r,'push','review','repair');
         r.commit=await git(r,'rev-parse','HEAD');r.diff=await git(r,'diff','main...HEAD','--','login.js');
         writeFileSync(join(repo,'..','validation.json'),JSON.stringify({commit:r.commit,requirement,baseline:r.baseline,attempts:r.attempts},null,2));
         mark(r,'Review','Local merge request opened for the validated repair branch. Human approval required.');return;
       }
-      mark(r,'Unresolved','Attempt budget exhausted.');
-    } catch(e){mark(r,'Unresolved',String(e.message).slice(0,600))}
+      r.resources=await finishResources();mark(r,'Unresolved','Attempt budget exhausted.');
+    } catch(e){r.resources=await finishResources();mark(r,'Unresolved',String(e.message).slice(0,600))}
   }
   return async(req,res,path)=>{
-    if(req.method==='GET' && path==='/api/framework') return json(res,200,{requirement,model,runs:list()});
+    if(req.method==='GET' && path==='/api/framework') {
+      const runs=list();
+      for(const r of runs){
+        const file=join(folder(r),'external-observations.json');
+        if(existsSync(file)){
+          const imported=JSON.parse(readFileSync(file,'utf8'));
+          if(imported.commit===r.commit && imported.candidateHash===r.final?.candidateHash)r.externalObservations=imported;
+        }
+      }
+      return json(res,200,{requirement,model,runs});
+    }
     if(req.method!=='POST') return json(res,405,{error:'Unsupported method'});
     const b=await readBody(req);
     if(path==='/api/framework/start'){
@@ -108,6 +125,7 @@ export function framework({root,dataDir,db,json,readBody}) {
       r.feedback.push(b.feedback.trim());mark(r,'Feedback','Reviewer requested changes.');void repair(r,false);return json(res,202,r);
     }
     if(path==='/api/framework/approve'){
+      r.humanWaitMs=Date.now()-Date.parse(r.events.filter(e=>e.stage==='Review').at(-1)?.time ?? r.created);
       mark(r,'Approval','Human approved commit '+r.commit);
       try {
         await git(r,'switch','main');await git(r,'merge','--ff-only',r.commit);await git(r,'push','review','main');
