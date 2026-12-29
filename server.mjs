@@ -1,3 +1,4 @@
+import { framework } from './workflow/engine.mjs';
 import { createServer } from 'node:http';
 import { createServer as createTcpServer } from 'node:net';
 import { DatabaseSync } from 'node:sqlite';
@@ -373,10 +374,11 @@ function safeOrigin(req) {
   if (!origin) return false;
   try {
     const url = new URL(origin);
-    return ['127.0.0.1', 'localhost'].includes(url.hostname) && Number(url.port || 80) === Number(process.env.PORT || 4310);
+    return ['127.0.0.1', 'localhost'].includes(url.hostname) && Number(url.port || 80) === Number(process.env.PORT || 4311);
   } catch { return false; }
 }
 
+const workflowRouter = framework({root,dataDir,db,json,readBody});
 const server = createServer(async (req, res) => {
   res.setHeader('content-security-policy', "default-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; frame-ancestors 'none'");
   res.setHeader('x-content-type-options', 'nosniff');
@@ -388,6 +390,7 @@ const server = createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/') && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && !safeOrigin(req)) {
       return json(res, 403, { error: 'A same-origin request is required.' });
     }
+    if (url.pathname === '/api/framework' || url.pathname.startsWith('/api/framework/')) return await workflowRouter(req,res,url.pathname);
     if (req.method === 'GET' && url.pathname === '/api/health') {
       return json(res, 200, { ok: true, app: 'The Guardian', node: process.version, sqlite: 'node:sqlite', profile: profile.id });
     }
@@ -571,7 +574,7 @@ const server = createServer(async (req, res) => {
       return res.end(csv);
     }
     if (req.method === 'GET' && !url.pathname.startsWith('/api/')) {
-      const requested = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
+      const requested = url.pathname === '/' ? 'workflow.html' : decodeURIComponent(url.pathname.slice(1));
       const file = resolve(join(root, 'public', requested));
       if (!file.startsWith(resolve(join(root, 'public')) + '\\') && file !== resolve(join(root, 'public', 'index.html'))) return json(res, 404, { error: 'Not found.' });
       if (!existsSync(file)) return json(res, 404, { error: 'Not found.' });
@@ -587,7 +590,7 @@ const server = createServer(async (req, res) => {
   }
 });
 
-const port = Number(process.env.PORT || 4310);
+const port = Number(process.env.PORT || 4311);
 server.listen(port, '127.0.0.1', () => console.log(`The Guardian listening at http://127.0.0.1:${port}`));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => {
   if (shuttingDown) return;

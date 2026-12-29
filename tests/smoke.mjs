@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -6,7 +7,7 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createServer } from 'node:net';
 
-const root = resolve(new URL('..', import.meta.url).pathname.replace(/^\/(\w:)/, '$1'));
+const root = fileURLToPath(new URL('..', import.meta.url));
 const dataDir = mkdtempSync(join(tmpdir(), 'guardian-smoke-'));
 const freeServer = createServer();
 const port = await new Promise((resolvePort, reject) => {

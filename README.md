@@ -1,3 +1,15 @@
+# Guardian workflow fork
+
+Run `./scripts/start.ps1` in PowerShell and open http://127.0.0.1:4311. The research dashboard is also available at /index.html.
+
+The workflow page runs one defined Juice Shop v20.2.0 login-query repair case using local Docker Desktop, PowerShell 7, Git, and Ollama with qwen2.5-coder:14b-instruct-q4_K_M. Assessment inspects the pinned source. Qwen proposes SQL and its binding option. A fixed validator checks the statement and option, assembles the handler, and runs the five functional checks in a fresh container with networking disabled. Attempts, usage, feedback, and decisions persist in the fork's local database. The model request format differs from the earlier seed experiment.
+
+Each run has an isolated Git repository and a local bare review remote under .guardian-data/framework. A successful validation pushes the repair branch there and opens a local merge request showing the diff and evidence. Approval applies only to the displayed commit and updates that run's local main branch. Requesting changes consumes the remaining attempt budget. A service interruption ends an active run as unresolved.
+
+Run `node --experimental-sqlite --test tests/framework-review.mjs` for the isolated approval test and `node --experimental-sqlite tests/smoke.mjs` for the inherited dashboard checks.
+
+## Original project documentation
+
 # The Guardian — local research workspace
 
 This is the first local Guardian control workspace built from the desktop handoff. It binds only to `127.0.0.1` and stores run metadata under `.guardian-data/`. The original Juice Shop reference checkout remains outside this project and was not modified.
