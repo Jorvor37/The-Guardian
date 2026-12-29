@@ -55,10 +55,11 @@ export function framework({root,dataDir,db,json,readBody}) {
       if(!line) throw Error('Known login-query finding could not be confirmed on the baseline.');
       while(r.attempts.length<r.limit) {
         mark(r,'Assessment','Confirmed the login handler inserts request-derived values into the SQL text by inspecting the pinned source.');
-        const attempt={number:r.attempts.length+1};r.attempts.push(attempt);
+        const attempt={number:r.attempts.length+1,seed:r.seed ?? 42+r.attempts.length};r.attempts.push(attempt);
         mark(r,'Repair','Qwen is proposing a SQL statement and a Sequelize parameter option.');
         const prompt=[requirement,'Return JSON with string fields sql and option. The option field is the Sequelize option NAME only, either bind or replacements. Choose according to the acceptance requirement. Use SQLite positional parameters $1 and $2 in that order. Output only the SQL, without a semicolon, in sql. Keep the existing SELECT and predicates. The host supplies the two existing values in order.',line.trim(),r.feedback.at(-1)||'',r.attempts.at(-2)?.result||''].join('\n');
-        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:41+attempt.number,temperature:.2,num_predict:220}})});
+        attempt.requestAt=new Date().toISOString();
+        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:attempt.seed,temperature:.2,num_predict:220}})});
         if(!response.ok) throw Error('Ollama returned HTTP '+response.status);
         const raw=await response.json();
         Object.assign(attempt,{prompt,reply:raw.response,inputTokens:raw.prompt_eval_count,outputTokens:raw.eval_count,modelMs:Math.round(raw.total_duration/1e6)});
@@ -79,6 +80,7 @@ export function framework({root,dataDir,db,json,readBody}) {
         attempt.result='Bind requirement and five functional checks passed.';
         copyFileSync(join(dir,'login.candidate.js'),join(repo,'login.js'));
         await git(r,'add','login.js');await git(r,'commit','--allow-empty','-m','Validate login query repair, attempt '+attempt.number);
+        r.frozenAt=new Date().toISOString();
         await git(r,'push','review','repair');
         r.commit=await git(r,'rev-parse','HEAD');r.diff=await git(r,'diff','main...HEAD','--','login.js');
         writeFileSync(join(repo,'..','validation.json'),JSON.stringify({commit:r.commit,requirement,baseline:r.baseline,attempts:r.attempts},null,2));
@@ -94,7 +96,8 @@ export function framework({root,dataDir,db,json,readBody}) {
     if(path==='/api/framework/start'){
       if(list().some(r=>!['Review','Merged','Unresolved'].includes(r.stage))) return json(res,409,{error:'A repair is running.'});
       if(!Number.isInteger(b.limit)||b.limit<1||b.limit>3) return json(res,400,{error:'Choose 1 to 3 attempts.'});
-      const r={id:randomUUID(),created:new Date().toISOString(),stage:'Preparation',limit:b.limit,attempts:[],events:[],feedback:[]};
+      if(b.seed!==undefined && (!Number.isSafeInteger(b.seed)||b.seed<0||b.seed>2147483647)) return json(res,400,{error:'Invalid seed.'});
+      const r={seed:b.seed,id:randomUUID(),created:new Date().toISOString(),stage:'Preparation',limit:b.limit,attempts:[],events:[],feedback:[]};
       mark(r,'Preparation','Preparing an isolated copy and recording baseline checks.');void repair(r,true);return json(res,202,r);
     }
     const r=list().find(r=>r.id===b.id);
