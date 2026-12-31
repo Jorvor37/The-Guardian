@@ -1,4 +1,7 @@
-import { framework } from './workflow/engine.mjs';
+import { verifyCodex,codexModels } from './workflow/codex-text.mjs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { framework,image as pilotImage } from './workflow/engine.mjs';
 import { createServer } from 'node:http';
 import { createServer as createTcpServer } from 'node:net';
 import { DatabaseSync } from 'node:sqlite';
@@ -292,7 +295,7 @@ async function providers() {
     versionOf(codex), versionOf(claude), versionOf(docker), versionOf(ollama), tokenMeterStatus()
   ]);
   return {
-    codex: { installed: !!codex, version: codexVersion, requestedModels: ['gpt-6-astra', 'gpt-6-luna'], auth: 'unknown', invocation: 'TokenMeter adapter integrated; model and usage output remain unverified' },
+    codex: { installed: !!codex, version: codexVersion, requestedModels: ['gpt-6-astra', 'gpt-6-luna'], auth: 'unknown', invocation: 'Login-query adapter uses the installed Codex CLI and records reported usage' },
     claude: { installed: !!claude, version: claudeVersion, requestedModels: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'], auth: 'unknown', invocation: 'unavailable' },
     ollama: { installed: !!ollama, version: ollamaVersion, reachable: ollamaReachable, models: localModels, requestedModels: Object.keys(qwenProfileTags), requestedProfiles, invocation: 'TokenMeter adapter integrated; installed profiles are metadata-verified; no live model request was made' },
     docker: { installed: !!docker, version: dockerVersion },
@@ -303,29 +306,26 @@ async function preflight(method = 'iterative_ai', provider = 'codex', requestedM
   const usesAi = method === 'single_pass_ai' || method === 'iterative_ai';
   const docker = findExe('docker');
   const tools = usesAi ? await providers() : { docker: { installed: !!docker, version: await versionOf(docker) } };
-  const blockers = [
-    'Research dispatch and candidate validation are not implemented; this build cannot execute a research run.',
-    ...(!tools.docker.installed ? ['Docker is not installed or is not on PATH.'] : []),
-    'Requirement expectations and protected case suites need researcher review and executable checks.'
-  ];
-  if (usesAi && !['codex', 'claude', 'ollama'].includes(provider)) blockers.push('Select a supported provider profile.');
-  if (usesAi && requestedModel && ((requestedModel.startsWith('gpt-') && provider !== 'codex') || (requestedModel.startsWith('claude-') && provider !== 'claude') || (requestedModel.startsWith('Qwen') && provider !== 'ollama'))) {
-    blockers.push('The selected model identifier does not belong to the selected provider.');
+    const blockers = [];
+  if(!usesAi) blockers.push('The login-query runner supports single-pass and iterative AI repair. Each run includes an unmodified baseline.');
+  else {
+    if(provider==='codex'){
+      if(!codexModels.includes(requestedModel) || !await verifyCodex(findExe('codex'),requestedModel)) blockers.push('Codex could not verify the selected model with a live request.');
+    } else if(provider==='ollama'){
+      if(!tools.ollama.requestedProfiles?.[requestedModel]?.installed) blockers.push('The selected Ollama repair model is unavailable.');
+    } else blockers.push('This provider has no configured login-query repair adapter.');
+    if(!tools.ollama.models.includes('qwen2.5:14b-instruct-q4_K_M')) blockers.push('Start Ollama and install the independent Qwen2.5 14B reviewer.');
+    for(const file of ['check.ps1','functional-checks.cjs','final-checks.cjs','final-review.mjs','proposal.schema.json']) {
+      if(!existsSync(join(root,'workflow',file))) blockers.push('Missing pilot dependency: '+file);
+    }
   }
-  if (usesAi) blockers.push('An isolated agent runner for protected evaluation is not implemented.');
-  if (usesAi && !tools.tokenMeter?.available) blockers.push('TokenMeter integration or its Python runtime is unavailable.');
-  if (usesAi && !requestedModelIds.includes(requestedModel)) blockers.push('Select an exact requested model profile.');
-  if (method === 'non_ai') blockers.push('No reviewed conventional repair procedure is configured.');
-  if (usesAi && provider === 'codex' && !tools.codex.installed) blockers.push('Codex CLI is unavailable.');
-  if (usesAi && provider === 'codex') blockers.push('The requested Codex model identifier has not been verified against this installed client and account.');
-  if (usesAi && provider === 'claude' && !tools.claude.installed) blockers.push('Claude Code is unavailable.');
-  if (usesAi && provider === 'ollama' && !tools.ollama.reachable) blockers.push('Ollama is unavailable.');
-  if (usesAi && provider === 'ollama' && requestedModel) {
-    const requested = tools.ollama?.requestedProfiles?.[requestedModel];
-    if (!requested?.installed) blockers.push(`Requested Qwen artifact ${qwenProfileTags[requestedModel] ?? requestedModel} is not installed.`);
-    else if (requested.quantization !== 'Q4_K_M') blockers.push(`Requested Qwen artifact ${requested.tag} quantization could not be verified as Q4_K_M.`);
+  if(!docker) blockers.push('Docker CLI is unavailable.');
+  else {
+    try { await promisify(execFile)(docker,['image','inspect',pilotImage,'--format','{{.Id}}'],{timeout:8000,windowsHide:true}); }
+    catch {blockers.push('Docker must be running with the pinned Juice Shop image available.')}
   }
-  return { ready: blockers.length === 0, checkedAt: now(), method, provider, blockers, profile: profile.id, providers: tools };
+  for(const name of ['git','pwsh']) if(!findExe(name)) blockers.push(name+' is required by the isolated validation runner.');
+return { ready: blockers.length === 0, checkedAt: now(), method, provider, blockers, profile: profile.id, providers: tools };
 }
 
 function pump() {
@@ -378,7 +378,12 @@ function safeOrigin(req) {
   } catch { return false; }
 }
 
-const workflowRouter = framework({root,dataDir,db,json,readBody});
+const workflowRouter = framework({root,dataDir,db,json,readBody,findExe,onStage(run,message){
+  if(!db.prepare('SELECT 1 FROM runs WHERE id=?').get(run.id)) return;
+  const status=({Review:'awaiting_review',Merged:'completed',Unresolved:'unresolved'})[run.stage] ?? 'running';
+  db.prepare('UPDATE runs SET status=?, updated_at=?, stopping_reason=? WHERE id=?').run(status,now(),run.stage==='Unresolved'?message:null,run.id);
+  addEvent(run.id,run.stage,message);
+}});
 const server = createServer(async (req, res) => {
   res.setHeader('content-security-policy', "default-src 'self'; connect-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; frame-ancestors 'none'");
   res.setHeader('x-content-type-options', 'nosniff');
@@ -473,8 +478,11 @@ const server = createServer(async (req, res) => {
       const usesAi = method === 'single_pass_ai' || method === 'iterative_ai';
       const provider = usesAi && ['codex', 'claude', 'ollama'].includes(body.provider) ? body.provider : null;
       const requestedModel = usesAi && requestedModelIds.includes(body.requestedModel) ? body.requestedModel : null;
-      const readiness = await preflight(method, provider ?? 'codex', requestedModel);
-      const promptRevision = usesAi ? currentPromptRevision() : null;
+      const readiness = await preflight(method, provider, requestedModel);
+      const duplicate=db.prepare('SELECT * FROM runs WHERE idempotency_key=?').get(idempotencyKey);
+      if(duplicate) return json(res,200,decodeRun(duplicate));
+      if(readiness.ready && workflowRouter.busy()) return json(res,409,{error:'Another repair run is in progress.'});
+      const promptRevision = usesAi && !readiness.ready ? currentPromptRevision() : null;
       const id = randomUUID();
       const createdAt = now();
       const kind = 'research';
@@ -483,9 +491,9 @@ const server = createServer(async (req, res) => {
         profileId: profile.id,
         requirementProfileVersion: profile.requirementProfileVersion,
         method,
-        modelProfile: usesAi ? { provider, requestedModel, accessMode: { codex: 'Codex subscription login', claude: 'Claude Code subscription login', ollama: 'Local Ollama' }[provider], requestedEffort: provider === 'ollama' ? null : 'Extra High', verification: 'unverified' } : null,
-        caseIds: [],
-        repetitions: 3,
+        modelProfile: usesAi ? { provider, requestedModel, accessMode: { codex: 'Codex subscription login', claude: 'Claude Code subscription login', ollama: 'Local Ollama' }[provider], requestedEffort: provider === 'ollama' ? null : 'Extra High', verification: readiness.ready ? 'preflight passed' : 'unverified' } : null,
+        caseIds: readiness.ready ? ['login-query'] : [],
+        repetitions: readiness.ready ? 1 : 3,
         budgetProfile: pilotDefaults,
         startingPromptRevisionId: promptRevision?.id ?? null,
         startingPromptRevision: promptRevision ? { revision: promptRevision.revision, instruction: promptRevision.instruction_text, reason: promptRevision.reason } : null,
@@ -495,6 +503,7 @@ const server = createServer(async (req, res) => {
       db.prepare('INSERT INTO runs(id,idempotency_key,kind,method,status,config,created_at,updated_at,stopping_reason) VALUES(?,?,?,?,?,?,?,?,?)')
         .run(id, idempotencyKey, kind, method, status, JSON.stringify(config), createdAt, createdAt, status === 'preflight_failed' ? readiness.blockers.join(' ') : null);
       addEvent(id, status, status === 'preflight_failed' ? 'Preflight blocked this research run.' : 'Research run queued.', JSON.stringify(readiness.blockers));
+      if(readiness.ready) workflowRouter.start({id,provider,model:provider==='ollama'?qwenProfileTags[requestedModel]:requestedModel,limit:method==='single_pass_ai'?1:3});
       return json(res, status === 'preflight_failed' ? 409 : 201, decodeRun(db.prepare('SELECT * FROM runs WHERE id=?').get(id)));
     }
     if (req.method === 'POST' && url.pathname === '/api/runs/demo') {

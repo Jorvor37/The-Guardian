@@ -96,7 +96,7 @@ try {
   assert.equal(unsafePrompt.status, 400, 'credential-like prompt content is rejected');
 
   const key = 'research-idempotency-key-001';
-  const body = { method: 'iterative_ai', provider: 'codex', requestedModel: 'gpt-6-astra', idempotencyKey: key };
+  const body = { method: 'iterative_ai', provider: 'claude', requestedModel: 'claude-opus-5-5', idempotencyKey: key };
   const first = await request('/api/runs', 'POST', body);
   const firstRun = await first.json();
   assert.equal(first.status, 409, 'research run records a truthful preflight failure');

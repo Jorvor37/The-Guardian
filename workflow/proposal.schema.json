@@ -1,0 +1,1 @@
+{"type":"object","properties":{"sql":{"type":"string"},"option":{"type":"string"}},"required":["sql","option"],"additionalProperties":false}

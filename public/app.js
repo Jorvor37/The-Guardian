@@ -60,7 +60,7 @@ function renderProviders(data) {
     option.textContent = `${label} · ${verified ? `${installed.parameterSize || 'size unreported'} ${installed.quantization}` : installed?.installed ? 'quantization unverified' : 'not installed'}`;
   }
   let modelText = 'Provider status is not verified.';
-  if (provider === 'codex') modelText = codex.installed ? `${modelId}; Codex CLI ${codex.version || 'installed'}. Authentication and model access are unknown. TokenMeter is integrated; no live invocation has been tested. Requested effort: Extra High, unverified.` : 'Codex CLI unavailable.';
+  if (provider === 'codex') modelText = codex.installed ? modelId+' · Installed Codex client. Readiness checks verify live access.' : 'Codex CLI unavailable.';
   if (provider === 'claude') modelText = claude.installed ? `${modelId}; Claude Code is installed, but authentication and model availability are unknown. Requested effort: Extra High, unverified.` : 'Claude Code is not installed or not on PATH.';
   if (provider === 'ollama') {
     const installed = ollama.requestedProfiles?.[modelId];
@@ -71,7 +71,7 @@ function renderProviders(data) {
   $('#model-status').textContent = modelText;
 
   const providers = [
-    { title: 'Codex CLI', data: codex, status: codex.installed ? 'Installed' : 'Unavailable', cls: codex.installed ? 'green-tag' : 'neutral', detail: `${codex.version || 'Version unavailable'}. Requested GPT profiles and subscription access were not smoke-tested. ${codex.invocation}.` },
+    { title: 'Codex CLI', data: codex, status: codex.installed ? 'Installed' : 'Unavailable', cls: codex.installed ? 'green-tag' : 'neutral', detail: `${codex.version || 'Version unavailable'}. Preflight probes the selected GPT model. ${codex.invocation}.` },
     { title: 'Claude Code', data: claude, status: claude.installed ? 'Installed' : 'Unavailable', cls: claude.installed ? 'green-tag' : 'neutral', detail: `${claude.version || 'Not found on PATH'}. Requested Claude profiles and subscription access were not verified.` },
     { title: 'Ollama', data: ollama, status: ollama.reachable ? 'Reachable' : ollama.installed ? 'Installed · offline' : 'Unavailable', cls: ollama.reachable ? 'green-tag' : 'neutral', detail: `${ollama.version || 'Version unavailable'}. Models seen: ${ollama.models.join(', ') || 'none'}. Requested Qwen profiles: ${Object.entries(ollama.requestedProfiles || {}).map(([id, model]) => `${id} → ${model.tag} (${model.installed ? model.quantization || 'metadata unavailable' : 'not installed'})`).join('; ') || 'none'}. ${ollama.invocation}.` },
     { title: 'Docker', data: data.docker, status: data.docker.installed ? 'Installed' : 'Unavailable', cls: data.docker.installed ? 'green-tag' : 'warn-tag', detail: data.docker.version || 'Not found on PATH; target isolation is unavailable.' },
@@ -142,8 +142,11 @@ function renderSelected() {
   title.append(name, makeTag(run.status.replaceAll('_', ' '), statusClass(run.status)));
   const meta = document.createElement('div');
   meta.className = 'run-meta';
-  meta.textContent = `Run ${run.id} · Created ${dateTime(run.created_at)} · ${run.kind === 'demo' ? 'No target or model used' : 'Case selection: none'}`;
+  meta.textContent = `Run ${run.id} · Created ${dateTime(run.created_at)} · ${run.kind === 'demo' ? 'No target or model used' : (run.config.caseIds?.join(', ') || 'No case selected')}`;
   card.append(title, meta);
+  if(run.config.caseIds?.includes('login-query')){
+    const link=document.createElement('a');link.href='#workflow';link.textContent='Open this repair run';link.onclick=()=>window.dispatchEvent(new CustomEvent('guardian-select-workflow',{detail:run.id}));card.append(link);
+  }
   if (run.stopping_reason) {
     const reason = document.createElement('p');
     reason.className = 'helper';
@@ -185,7 +188,7 @@ function renderSelected() {
     const description = document.createElement('span'); description.textContent = 'Agent generated changes, development feedback, and case provenance require a real repair run.';
     timeline.append(icon, title, description);
   }
-  if (run.kind === 'research' && run.status === 'preflight_failed') showPreflight(run.config.preflight);
+
 }
 function renderEvents(events) {
   const list = $('#activity');
@@ -261,6 +264,7 @@ function showPreflight(result) {
     ul.append(li);
   }
   area.append(ul);
+  area.classList.toggle('ready',!!result?.ready);
 }
 async function loadRuns() {
   const { data } = await api('/api/runs');
@@ -299,11 +303,12 @@ async function startResearch() {
     const [provider, requestedModel] = $('#model').value.split(':');
     const { response, data } = await api('/api/runs', { method: 'POST', body: JSON.stringify({ method: $('#method').value, provider, requestedModel, idempotencyKey: crypto.randomUUID() }) });
     await loadRuns();
+    if (!data.id) throw Error(data.error || 'Could not create run.');
     await selectRun(data.id);
     if (response.status === 409) {
       showPreflight(data.config.preflight);
       showToast('Run saved as a preflight failure. No agent work started.');
-    } else showToast('Research run queued.');
+    } else {window.dispatchEvent(new CustomEvent('guardian-select-workflow',{detail:data.id}));location.hash='workflow';showToast('Repair run started.');}
   } catch (error) { showToast(error.message); }
   finally { button.disabled = false; button.textContent = 'Create research run'; }
 }
@@ -326,6 +331,7 @@ async function startDemo() {
   try {
     const { data } = await api('/api/runs/demo', { method: 'POST', body: JSON.stringify({ idempotencyKey: crypto.randomUUID() }) });
     await loadRuns();
+    if (!data.id) throw Error(data.error || 'Could not create run.');
     await selectRun(data.id);
     showToast('Synthetic controller demo started.');
   } catch (error) { showToast(error.message); }

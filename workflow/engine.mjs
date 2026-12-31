@@ -1,3 +1,4 @@
+import { codexText } from './codex-text.mjs';
 import { observeResources } from './resources.mjs';
 import { evaluate } from './final-review.mjs';
 import { execFile } from 'node:child_process';
@@ -7,16 +8,16 @@ import { existsSync, copyFileSync, mkdirSync, readFileSync, writeFileSync } from
 import { join } from 'node:path';
 const execute = promisify(execFile);
 const model = 'qwen2.5-coder:14b-instruct-q4_K_M';
-const image = 'bkimminich/juice-shop@sha256:7f7539921b046863f2fc48b84061f957e50b3aa4652ae0a62014a2fc25654d0b';
+export const image = 'bkimminich/juice-shop@sha256:7f7539921b046863f2fc48b84061f957e50b3aa4652ae0a62014a2fc25654d0b';
 const requirement = 'Use database bind parameters for the login email and password hash. Preserve the soft-delete filter and all five functional checks.';
 const expectedSql = 'SELECT * FROM Users WHERE email = $1 AND password = $2 AND deletedAt IS NULL';
 const docker = join(process.env.LOCALAPPDATA,'Programs','DockerDesktop','resources','bin','docker.exe');
 
-export function framework({root,dataDir,db,json,readBody}) {
+export function framework({root,dataDir,db,json,readBody,findExe,onStage}) {
   db.exec('CREATE TABLE IF NOT EXISTS framework_runs(id TEXT PRIMARY KEY, record TEXT NOT NULL)');
   const save = run => db.prepare('INSERT OR REPLACE INTO framework_runs VALUES (?,?)').run(run.id, JSON.stringify(run));
   const list = () => db.prepare('SELECT record FROM framework_runs ORDER BY rowid DESC').all().map(x=>JSON.parse(x.record)).sort((a,b)=>b.created.localeCompare(a.created));
-  const mark = (r,stage,message) => {r.stage=stage;r.events.push({time:new Date().toISOString(),stage,message});save(r)};
+  const mark = (r,stage,message) => {r.stage=stage;r.events.push({time:new Date().toISOString(),stage,message});save(r);onStage?.(r,message)};
   for (const r of list()) if (!['Review','Merged','Unresolved'].includes(r.stage)) mark(r,'Unresolved','Service restarted before completion. See the saved evidence.');
   const folder = r => join(dataDir,'framework',r.id);
   async function command(program,args,cwd) {
@@ -59,12 +60,16 @@ export function framework({root,dataDir,db,json,readBody}) {
       while(r.attempts.length<r.limit) {
         mark(r,'Assessment','Confirmed the login handler inserts request-derived values into the SQL text by inspecting the pinned source.');
         const attempt={number:r.attempts.length+1,seed:r.seed ?? 42+r.attempts.length};r.attempts.push(attempt);
-        mark(r,'Repair','Qwen is proposing a SQL statement and a Sequelize parameter option.');
+        mark(r,'Repair',(r.model ?? model)+' is proposing a login-query change.');
         const prompt=[requirement,'Return JSON with string fields sql and option. The option field is the Sequelize option NAME only, either bind or replacements. Choose according to the acceptance requirement. Use SQLite positional parameters $1 and $2 in that order. Output only the SQL, without a semicolon, in sql. Keep the existing SELECT and predicates. The host supplies the two existing values in order.',line.trim(),r.feedback.at(-1)||'',r.attempts.at(-2)?.result||''].join('\n');
         attempt.requestAt=new Date().toISOString();
-        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:attempt.seed,temperature:.2,num_predict:220}})});
+        let raw;
+        if(r.provider==='codex') raw=await codexText(findExe('codex'),r.model,prompt,join(root,'workflow','proposal.schema.json'));
+        else {
+        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model:r.model ?? model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:attempt.seed,temperature:.2,num_predict:220}})});
         if(!response.ok) throw Error('Ollama returned HTTP '+response.status);
-        const raw=await response.json();
+        raw=await response.json();
+        }
         Object.assign(attempt,{prompt,reply:raw.response,inputTokens:raw.prompt_eval_count,outputTokens:raw.eval_count,modelMs:Math.round(raw.total_duration/1e6)});
         mark(r,'Validation','Checking the proposed SQL and parameter option against the fixed requirement.');
         let proposal;try{proposal=JSON.parse(raw.response)}catch{}
@@ -96,7 +101,14 @@ export function framework({root,dataDir,db,json,readBody}) {
       r.resources=await finishResources();mark(r,'Unresolved','Attempt budget exhausted.');
     } catch(e){r.resources=await finishResources();mark(r,'Unresolved',String(e.message).slice(0,600))}
   }
-  return async(req,res,path)=>{
+  function start({seed,limit,id=randomUUID(),provider='ollama',model:repairModel=model}) {
+    const r={seed,id,provider,model:repairModel,created:new Date().toISOString(),stage:'Preparation',limit,attempts:[],events:[],feedback:[]};
+    mark(r,'Preparation','Preparing an isolated copy and recording baseline checks.');
+    void repair(r,true);
+    return r;
+  }
+  const busy=()=>list().some(r=>!['Review','Merged','Unresolved'].includes(r.stage));
+  const route=async(req,res,path)=>{
     if(req.method==='GET' && path==='/api/framework') {
       const runs=list();
       for(const r of runs){
@@ -114,8 +126,8 @@ export function framework({root,dataDir,db,json,readBody}) {
       if(list().some(r=>!['Review','Merged','Unresolved'].includes(r.stage))) return json(res,409,{error:'A repair is running.'});
       if(!Number.isInteger(b.limit)||b.limit<1||b.limit>3) return json(res,400,{error:'Choose 1 to 3 attempts.'});
       if(b.seed!==undefined && (!Number.isSafeInteger(b.seed)||b.seed<0||b.seed>2147483647)) return json(res,400,{error:'Invalid seed.'});
-      const r={seed:b.seed,id:randomUUID(),created:new Date().toISOString(),stage:'Preparation',limit:b.limit,attempts:[],events:[],feedback:[]};
-      mark(r,'Preparation','Preparing an isolated copy and recording baseline checks.');void repair(r,true);return json(res,202,r);
+      const r=start({seed:b.seed,limit:b.limit});
+      return json(res,202,r);
     }
     const r=list().find(r=>r.id===b.id);
     if(!r||r.stage!=='Review'||b.commit!==r.commit) return json(res,409,{error:'Review has changed. Refresh the selected run.'});
@@ -134,5 +146,5 @@ export function framework({root,dataDir,db,json,readBody}) {
     }
     return json(res,404,{error:'Unknown action'});
   };
+  return Object.assign(route,{start,busy});
 }
-

@@ -6,3 +6,4 @@
 #page-workflow textarea { min-height: 5rem; }
 #page-workflow button:disabled { opacity: .55; }
 .notice a { color: var(--green); }
+.preflight-result.ready { background: var(--green-soft); color: var(--green); }

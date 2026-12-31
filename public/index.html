@@ -38,22 +38,22 @@
 
       <div class="layout two-col">
         <section class="panel setup-panel">
-          <div class="panel-heading"><div><div class="eyebrow">CONFIGURE</div><h2>New experiment</h2></div><span class="tag">Draft</span></div>
+          <div class="panel-heading"><div><div class="eyebrow">CONFIGURE</div><h2>New experiment</h2></div><span class="tag">Login-query pilot</span></div>
           <label class="field-label" for="application">Application profile</label>
           <select id="application"><option value="juice-shop-v20.2.0">OWASP Juice Shop · v20.2.0</option></select>
           <div class="inline-status"><span class="dot green"></span><span>Source commit pinned</span><code>5658473</code></div>
           <label class="field-label" for="method">Method</label>
           <select id="method">
-            <option value="unmodified">Unmodified baseline</option>
-            <option value="non_ai">Non-AI repair</option>
+            <option value="unmodified" disabled>Unmodified baseline · included in each pilot</option>
+            <option value="non_ai" disabled>Non-AI repair · no procedure configured</option>
             <option value="single_pass_ai">Single-pass AI repair</option>
             <option value="iterative_ai" selected>Iterative AI repair</option>
           </select>
           <label class="field-label" for="model">Model profile</label>
           <select id="model">
             <optgroup label="GPT · Codex subscription login">
-              <option value="codex:gpt-6-astra">GPT-6 Astra · gpt-6-astra (unverified)</option>
-              <option value="codex:gpt-6-luna">GPT-6 Luna · gpt-6-luna (unverified)</option>
+              <option value="codex:gpt-6-astra">GPT-6 Astra · gpt-6-astra</option>
+              <option value="codex:gpt-6-luna">GPT-6 Luna · gpt-6-luna</option>
             </optgroup>
             <optgroup label="Claude · Claude Code subscription login">
               <option value="claude:claude-opus-5-5" disabled>Claude Opus 5.5 · unavailable</option>
@@ -67,23 +67,23 @@
             </optgroup>
           </select>
           <div id="model-status" class="helper">Checking provider availability…</div>
-          <div class="helper tiny">Access and effort settings are requested profile values; they have not been verified by a live invocation.</div>
+          <div class="helper tiny">Codex readiness sends a short verification request to the selected model.</div>
           <div class="settings-grid">
-            <div><span class="label-muted">Repetitions</span><strong>3</strong><small>Independent runs</small></div>
-            <div><span class="label-muted">Repair limit</span><strong>12 hours</strong><small>Confirmed user setting</small></div>
+            <div><span class="label-muted">Repetitions</span><strong>1</strong><small>Per launch</small></div>
+
             <div><span class="label-muted">Candidates</span><strong>Up to 3</strong><small>Proposed iterative default</small></div>
-            <div><span class="label-muted">Local tokens</span><strong>120,000</strong><small>TokenMeter gate; aggregate overshoot possible</small></div>
-            <div><span class="label-muted">Final evaluation</span><strong>10 minutes</strong><small>Proposed separate allowance</small></div>
+
+
           </div>
           <button id="preflight" class="button secondary full">Check research readiness</button>
           <button id="start-research" class="button primary full">Create research run</button>
-          <p class="helper tiny">A blocked run is saved as a preflight failure. No provider or target is invoked.</p>
+          <p class="helper tiny">Successful preflight starts an isolated login-query run and opens its live evidence.</p>
         </section>
 
         <section class="panel run-panel">
           <div class="panel-heading"><div><div class="eyebrow">ACTIVE WORK</div><h2>Run status</h2></div><span id="active-status" class="tag neutral">No active run</span></div>
           <div id="selected-run" class="selected-run empty-state">
-            <div class="empty-icon">◷</div><strong>No run selected</strong><span>Create a research run or run the controller demo to see persisted activity here.</span>
+            <div class="empty-icon">◷</div><strong>No run selected</strong><span>Create a pilot run or run the controller demo to see persisted activity here.</span>
           </div>
           <div class="stage-list" aria-label="Workflow stages">
             <div class="stage"><span class="stage-index">1</span><div><strong>Preflight</strong><small>Target, requirements, tools, limits</small></div><span class="stage-state">Waiting</span></div>
@@ -97,9 +97,9 @@
       </div>
 
       <div class="layout three-col metric-row">
-        <section class="panel mini-panel"><div class="eyebrow">SECURITY FINDINGS</div><strong class="big-muted">No data</strong><span>No executable cases are configured.</span></section>
-        <section class="panel mini-panel"><div class="eyebrow">FUNCTIONAL CHECKS</div><strong class="big-muted">No data</strong><span>Requirement checks need researcher review.</span></section>
-        <section class="panel mini-panel"><div class="eyebrow">RESOURCE ACCOUNTING</div><strong class="big-muted">Fixture-tested</strong><span>TokenMeter is integrated; no live research usage is recorded.</span></section>
+        <section class="panel mini-panel"><div class="eyebrow">SECURITY FINDINGS</div><strong class="big-muted">No data</strong><span>Select a pilot run to inspect its matched checks.</span></section>
+        <section class="panel mini-panel"><div class="eyebrow">FUNCTIONAL CHECKS</div><strong class="big-muted">No data</strong><span>Per-run outcomes are available in Validation results.</span></section>
+        <section class="panel mini-panel"><div class="eyebrow">RESOURCE ACCOUNTING</div><strong class="big-muted">Fixture-tested</strong><span>Measured usage is available in each repair run.</span></section>
       </div>
 
       <div class="layout two-col lower-grid">
@@ -175,7 +175,7 @@
           <h3 class="subheading">Requirements · v1 draft</h3><div id="requirements" class="requirement-list"></div>
         </section>
         <section class="panel"><div class="panel-heading"><div><div class="eyebrow">CAPABILITY CHECK</div><h2>Local services</h2></div><button id="refresh-providers" class="text-button">Refresh</button></div><div id="provider-list" class="provider-list"></div>
-          <div class="policy-box warning-box"><strong>Unverified boundaries</strong><span>Docker isolation, protected evaluation access controls, Git review, held-out suites, provider authentication, and live model usage remain unverified. The token-meter fixture uses fabricated counts and is not a research result.</span></div>
+          <div class="policy-box warning-box"><strong>Pilot coverage</strong><span>The login-query pilot uses isolated Docker checks, an independent reviewer, and commit-specific local approval. Other case suites require separate validation.</span></div>
         </section>
       </div>
       <section class="panel">
