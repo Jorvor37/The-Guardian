@@ -88,3 +88,5 @@ After candidate freeze, Guardian runs a fresh baseline and candidate with a sepa
 
 To score existing external security observations, use `node workflow/import-observations.mjs RUN_DIRECTORY OBSERVATIONS_JSON`. The JSON must contain commit, baselineHash and candidateHash (SHA-256 of the two handlers), evaluator, and a tests array with unique id, evidence reference, baseline and candidate outcomes. Allowed outcomes are violation, prevented, and incomplete. The dashboard displays the imported rate separately. Importing observations does not change approval status.
 
+
+[Published experiment results and approved patches](results/README.md)

@@ -1,0 +1,3213 @@
+[
+  {
+    "id": "47cedf83-9f5f-47b8-9ae9-3a8922cc5a5c",
+    "created": "2026-12-31T09:00:00.558Z",
+    "model": "qwen3:30b-a3b-q4_K_M",
+    "status": "Merged",
+    "candidateCommit": "8809d8d493a06c9576fa83981d48185f9c19dc87",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": 1024,
+        "stopReason": "stop",
+        "inputTokens": 178,
+        "outputTokens": 499,
+        "modelMs": 8424,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 34.04444
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 19.567189999999997
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 34.39787
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 17.133655000000005
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 34.170252000000005
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.65575099999998
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.939553000000018
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 38.129517
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.497381000000004
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 57.827685
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 22.569031999999993
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 41.79379800000001
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.285881000000018
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 16.674672000000015
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 16356,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 9238.5629
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-31T09:00:34.775Z",
+        "stage": "Review"
+      },
+      {
+        "time": "2026-12-31T09:04:45.205Z",
+        "stage": "Approval"
+      },
+      {
+        "time": "2026-12-31T09:04:45.528Z",
+        "stage": "Merged"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "acaaec98-f810-4958-b08d-4994a714b7c1",
+    "created": "2026-12-31T08:58:43.888Z",
+    "model": "qwen3:30b-a3b-q4_K_M",
+    "status": "Unresolved",
+    "candidateCommit": null,
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 178,
+        "outputTokens": 220,
+        "modelMs": 48272,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 43,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 188,
+        "outputTokens": 220,
+        "modelMs": 3774,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 3,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 188,
+        "outputTokens": 220,
+        "modelMs": 3660,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [],
+    "postMerge": null
+  },
+  {
+    "id": "cb489e82-8ee2-4fa3-802e-ae507a7a3fc2",
+    "created": "2026-12-31T08:55:52.764Z",
+    "model": "gpt-6-astra",
+    "status": "Review",
+    "candidateCommit": "38a23cd3e87d0898f6be50315ae0d07003cef212",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 8820,
+        "outputTokens": 111,
+        "modelMs": 5148,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 31.988622
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 16.885198000000003
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 33.03296400000001
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 15.67110799999999
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 35.815854
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.520016999999996
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.525128999999993
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 32.909608000000006
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.078945999999995
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 54.66082
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 18.517380000000003
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 28.25580499999998
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.615339000000006
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.074148999999977
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 9481,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 106,
+      "ms": 2595.076
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-31T08:56:15.327Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "f91fcfd8-c543-44b6-bd34-6e8ee8b76bad",
+    "created": "2026-12-31T08:54:24.91Z",
+    "model": "gpt-6-astra",
+    "status": "Merged",
+    "candidateCommit": "6eddbe6fb95f1dec59b53c18d18daeaa8e66ab97",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 8822,
+        "outputTokens": 120,
+        "modelMs": 6965,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.961621
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 17.085758999999996
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 39.78179399999999
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 16.91868500000001
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 24.914557000000002
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.787562999999977
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.747074999999995
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.270058
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.689774999999997
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 39.29920100000001
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 21.797234000000003
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 24.969936999999987
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.365682000000021
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.927652000000023
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 16490,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 9531.8911
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-31T08:54:57.907Z",
+        "stage": "Review"
+      },
+      {
+        "time": "2026-12-31T08:57:42.31Z",
+        "stage": "Approval"
+      },
+      {
+        "time": "2026-12-31T08:57:42.61Z",
+        "stage": "Merged"
+      }
+    ],
+    "postMerge": {
+      "commit": "6eddbe6fb95f1dec59b53c18d18daeaa8e66ab97",
+      "bindVerified": true,
+      "development": [
+        {
+          "name": "Home page",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "name": "New test account",
+          "status": 201,
+          "passed": true
+        },
+        {
+          "name": "Correct credentials",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "name": "Incorrect password",
+          "status": 401,
+          "passed": true
+        },
+        {
+          "name": "Unknown account",
+          "status": 401,
+          "passed": true
+        }
+      ],
+      "tests": null,
+      "independentPassed": true
+    }
+  },
+  {
+    "id": "438c5279-ecaf-4a03-aec6-a7fca0ae6e40",
+    "created": "2026-12-29T07:29:51.52Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "acafdada47156735afad8130f1b9b9bb0dbf98f4",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 5361,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 851,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.323769
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 19.770452000000006
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 42.974305
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 16.816639999999992
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 26.445564999999988
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.38458
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.632058999999998
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 32.969103
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 16.825256999999993
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 43.072407999999996
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 16.50094
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 24.946590999999998
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.262409999999988
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.269941000000017
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 13943,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 6928.9607
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:30:20.204Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "4189e3e1-4e0a-44f6-b115-d79856ef22d2",
+    "created": "2026-12-29T07:29:23.236Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "d5404f5e1098a1e4cd0763e95458ac54530e33b0",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 43,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 35,
+        "modelMs": 5311,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 35.734735
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 18.111362999999997
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 38.978848
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 19.636154000000005
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 28.724379999999996
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.458565000000021
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.729423000000025
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.880866
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 16.732779
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.77009000000001
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 16.982327999999995
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 23.797702999999984
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 7.674123000000009
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.460715000000022
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 14167,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 7167.6159
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:29:51.003Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "90c461dd-8936-4c27-9e17-c588460c8497",
+    "created": "2026-12-29T07:28:52.906Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "1cc38787c44aca00ea8bfb2aca315ff4990324b2",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 5332,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 844,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 37.49566300000001
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 18.321265000000004
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 42.914860000000004
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 17.76505200000001
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 28.361085000000003
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 9.003105000000005
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 14.100864000000001
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.97908700000001
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 18.957411
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 43.349598
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 18.288426999999984
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 29.713587000000018
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 9.548977000000008
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 15.032977000000017
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 14186,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 7173.8687
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:29:21.597Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "135277c5-2ec7-4b31-a8f8-cc250a1e3507",
+    "created": "2026-12-29T07:28:02.983Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "7d482069b0d95a7d5175df00c231290f59ae517f",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 5331,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 846,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 33.247116000000005
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 23.220419000000007
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 43.45435499999999
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 17.23227
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 28.100741
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 10.204910000000012
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.920663000000019
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 34.158484
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 16.816736999999996
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 37.48871199999999
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 17.038903000000005
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 24.960774
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 7.738264000000015
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.040906000000007
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 13823,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 6852.9463
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:28:31.318Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "b7044210-fedb-484e-87f5-5c0ec2fa9fb5",
+    "created": "2026-12-29T07:27:34.795Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "51519fdee6692199db22343f4bd0da2a32efad68",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 43,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 35,
+        "modelMs": 5344,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 35.08896
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.006409000000005
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 36.64607799999999
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 18.235168
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 25.334279999999993
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 7.915210000000002
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.374894000000012
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 33.283932
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 15.719006999999998
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 33.452225
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 16.819968000000003
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 24.111844000000005
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.215010999999976
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 11.96634800000001
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 14192,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 7190.9952
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:28:02.67Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "3fa402fc-bfdb-4ad8-861f-a52a41c94c26",
+    "created": "2026-12-29T07:26:58.526Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "ea778b4d74ea842d2308c428424cb5ce275c79e1",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 4833,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 854,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": {
+      "passed": true,
+      "baseline": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 35.494187999999994
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.441949
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 43.978735
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 17.49493199999999
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 25.460050999999993
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 8.627802000000003
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 14.549511999999993
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "candidate": {
+        "results": [
+          {
+            "id": "storefront",
+            "policy": "public.home",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 34.32166599999999
+          },
+          {
+            "id": "search",
+            "policy": "public.search",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 20.410276999999994
+          },
+          {
+            "id": "register",
+            "policy": "public.register",
+            "allowed": true,
+            "status": 201,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 48.17700599999999
+          },
+          {
+            "id": "login",
+            "policy": "customer.login",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": true,
+            "decision": "other",
+            "ms": 18.086678000000006
+          },
+          {
+            "id": "own-basket",
+            "policy": "customer.own-basket",
+            "allowed": true,
+            "status": 200,
+            "passed": true,
+            "issued": false,
+            "decision": "other",
+            "ms": 27.583309000000014
+          },
+          {
+            "id": "wrong-password",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 9.088074000000006
+          },
+          {
+            "id": "unknown-user",
+            "policy": "auth.invalid",
+            "allowed": false,
+            "status": 401,
+            "passed": true,
+            "issued": false,
+            "decision": "denied",
+            "ms": 12.112244000000004
+          }
+        ],
+        "listeners": [
+          3000
+        ],
+        "services": [
+          "/nodejs/bin/node /juice-shop/build/app.js"
+        ],
+        "uid": "65532",
+        "capabilities": "0000000000000000",
+        "publishedPorts": [],
+        "privileged": false,
+        "network": "none"
+      },
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "finalMs": 17259,
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "candidateHash": "4d16fa006fa64cdc82b96065d35efe7e3083752f5c176e2d2514afaa2e2aeb18"
+    },
+    "reviewer": {
+      "model": "qwen2.5:14b-instruct-q4_K_M",
+      "inputTokens": 255,
+      "outputTokens": 103,
+      "ms": 10188.391
+    },
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:27:33.667Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "31f375c6-0deb-4350-ad7d-2d5a179822d1",
+    "created": "2026-12-29T07:21:34.109Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "80ae93ec8828b31fdfc9bd5e16fa6a093778717c",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 44,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 35,
+        "modelMs": 945,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:21:43.298Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "747910f6-3129-4b79-9ce9-3cf4a7b6fb2d",
+    "created": "2026-12-29T07:21:24.008Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "f3a95c8b719d6f38de278c122d31d66bd890e2a9",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 43,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 35,
+        "modelMs": 1038,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:21:33.369Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "f79fd1af-5508-44c6-90a9-ede195207443",
+    "created": "2026-12-29T07:21:11.877Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Review",
+    "candidateCommit": "ac284d3de4fac13dc2a7cc4474f285469fee304a",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 1099,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": 42,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 864,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:21:23.258Z",
+        "stage": "Review"
+      }
+    ],
+    "postMerge": null
+  },
+  {
+    "id": "1060d9f9-e396-43cc-84eb-627cde443324",
+    "created": "2026-12-29T07:17:20.353Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Merged",
+    "candidateCommit": "f568ca9a3edc93e886b601a01c9c0be9b79e08fa",
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": null,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 197,
+        "outputTokens": 36,
+        "modelMs": 1123,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": null,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 207,
+        "outputTokens": 35,
+        "modelMs": 845,
+        "result": "Bind requirement and five functional checks passed.",
+        "tests": [
+          {
+            "name": "Home page",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "New test account",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "name": "Correct credentials",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "name": "Incorrect password",
+            "status": 401,
+            "passed": true
+          },
+          {
+            "name": "Unknown account",
+            "status": 401,
+            "passed": true
+          }
+        ]
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [
+      {
+        "time": "2026-12-29T07:17:30.532Z",
+        "stage": "Review"
+      },
+      {
+        "time": "2026-12-29T07:18:48.001Z",
+        "stage": "Approval"
+      },
+      {
+        "time": "2026-12-29T07:18:48.337Z",
+        "stage": "Merged"
+      }
+    ],
+    "postMerge": {
+      "commit": "f568ca9a3edc93e886b601a01c9c0be9b79e08fa",
+      "bindVerified": true,
+      "development": null,
+      "tests": [
+        {
+          "name": "Home page",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "name": "New test account",
+          "status": 201,
+          "passed": true
+        },
+        {
+          "name": "Correct credentials",
+          "status": 200,
+          "passed": true
+        },
+        {
+          "name": "Incorrect password",
+          "status": 401,
+          "passed": true
+        },
+        {
+          "name": "Unknown account",
+          "status": 401,
+          "passed": true
+        }
+      ],
+      "independentPassed": null
+    }
+  },
+  {
+    "id": "6eaf68bb-e8ca-4b8d-8495-b309d985ee9c",
+    "created": "2026-12-29T07:16:41.063Z",
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "status": "Unresolved",
+    "candidateCommit": null,
+    "baseline": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "attempts": [
+      {
+        "number": 1,
+        "seed": null,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 175,
+        "outputTokens": 52,
+        "modelMs": 4760,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 2,
+        "seed": null,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 185,
+        "outputTokens": 52,
+        "modelMs": 5591,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      },
+      {
+        "number": 3,
+        "seed": null,
+        "outputLimit": null,
+        "stopReason": null,
+        "inputTokens": 185,
+        "outputTokens": 52,
+        "modelMs": 1226,
+        "result": "Candidate failed the fixed SQL or bind-option criterion.",
+        "tests": null
+      }
+    ],
+    "final": null,
+    "reviewer": null,
+    "reviewEvents": [],
+    "postMerge": null
+  }
+]

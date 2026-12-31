@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Home page",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "name": "New test account",
+    "status": 201,
+    "passed": true
+  },
+  {
+    "name": "Correct credentials",
+    "status": 200,
+    "passed": true
+  },
+  {
+    "name": "Incorrect password",
+    "status": 401,
+    "passed": true
+  },
+  {
+    "name": "Unknown account",
+    "status": 401,
+    "passed": true
+  }
+]

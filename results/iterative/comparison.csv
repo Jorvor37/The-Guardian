@@ -1,0 +1,4 @@
+"seed","attempts","options","passed","repair_s","model_s","input_tokens","output_tokens","old_model_s","old_input","old_output","commit"
+"42","2","replacements -> bind","5","5.478","1.963","404","71","5.4993488","184","81","ac284d3de4fac13dc2a7cc4474f285469fee304a"
+"43","1","bind","5","4.556","1.038","197","35","1.9071896","184","81","f3a95c8b719d6f38de278c122d31d66bd890e2a9"
+"44","1","bind","5","4.437","0.945","197","35","1.921427","184","81","80ae93ec8828b31fdfc9bd5e16fa6a093778717c"

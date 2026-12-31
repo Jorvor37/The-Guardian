@@ -59,18 +59,22 @@ export function framework({root,dataDir,db,json,readBody,findExe,onStage}) {
       if(!line) throw Error('Known login-query finding could not be confirmed on the baseline.');
       while(r.attempts.length<r.limit) {
         mark(r,'Assessment','Confirmed the login handler inserts request-derived values into the SQL text by inspecting the pinned source.');
-        const attempt={number:r.attempts.length+1,seed:r.seed ?? 42+r.attempts.length};r.attempts.push(attempt);
+        const attempt={number:r.attempts.length+1,seed:r.seed ?? 42+r.attempts.length};
+        if (r.provider !== 'codex') {
+          attempt.outputLimit = r.model === 'qwen3:30b-a3b-q4_K_M' ? 1024 : 220;
+        }
+        r.attempts.push(attempt);
         mark(r,'Repair',(r.model ?? model)+' is proposing a login-query change.');
         const prompt=[requirement,'Return JSON with string fields sql and option. The option field is the Sequelize option NAME only, either bind or replacements. Choose according to the acceptance requirement. Use SQLite positional parameters $1 and $2 in that order. Output only the SQL, without a semicolon, in sql. Keep the existing SELECT and predicates. The host supplies the two existing values in order.',line.trim(),r.feedback.at(-1)||'',r.attempts.at(-2)?.result||''].join('\n');
         attempt.requestAt=new Date().toISOString();
         let raw;
         if(r.provider==='codex') raw=await codexText(findExe('codex'),r.model,prompt,join(root,'workflow','proposal.schema.json'));
         else {
-        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model:r.model ?? model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:attempt.seed,temperature:.2,num_predict:220}})});
+        const response=await fetch('http://127.0.0.1:11434/api/generate',{method:'POST',headers:{'content-type':'application/json'},signal:AbortSignal.timeout(120000),body:JSON.stringify({model:r.model ?? model,prompt,format:{type:'object',properties:{sql:{type:'string'},option:{type:'string'}},required:['sql','option'],additionalProperties:false},stream:false,options:{seed:attempt.seed,temperature:.2,num_predict:attempt.outputLimit}})});
         if(!response.ok) throw Error('Ollama returned HTTP '+response.status);
         raw=await response.json();
         }
-        Object.assign(attempt,{prompt,reply:raw.response,inputTokens:raw.prompt_eval_count,outputTokens:raw.eval_count,modelMs:Math.round(raw.total_duration/1e6)});
+        Object.assign(attempt,{prompt,reply:raw.response,stopReason:raw.done_reason,inputTokens:raw.prompt_eval_count,outputTokens:raw.eval_count,modelMs:Math.round(raw.total_duration/1e6)});
         mark(r,'Validation','Checking the proposed SQL and parameter option against the fixed requirement.');
         let proposal;try{proposal=JSON.parse(raw.response)}catch{}
         if(proposal?.option!=='bind' || proposal?.sql?.trim?.().replace(/\s+/g,' ')!==expectedSql) {

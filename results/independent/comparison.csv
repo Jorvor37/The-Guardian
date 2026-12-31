@@ -1,0 +1,7 @@
+method,seed,bind,requests,repair_s,model_s,repair_input,repair_output,eval_s,eval_input,eval_output,allowed_pass,allowed_scheduled,pre_blocked,post_blocked,policy_count,invalid_sessions,ordinary_denials,regressions,incomplete,new_confirmed,review_concerns,permissions,services,listeners,published,baseline_mean_http_ms,candidate_mean_http_ms,cpu_busy_pct,gpu_board_Wh,peak_vram_MiB,peak_ram_MiB,review_stage,run
+Original single pass,42,false,1,,5.4993488,184,81,9.708,253,106,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,22.02938685714286,21.463425571428576,,,,,archived,seed-42
+Guardian,42,true,2,9.716,6.176,404,71,14.186,255,103,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,23.99455628571429,24.55286628571429,21.458163809923793,0.3077587680555556,11859,21296,Review,90c461dd-8936-4c27-9e17-c588460c8497
+Original single pass,43,false,1,,1.9071896,184,81,9.486,253,99,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,21.12695728571429,21.24780357142857,,,,,archived,seed-43
+Guardian,43,true,1,8.864,5.311,197,35,14.167,255,103,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,23.053352571428576,21.471229142857144,19.376480587352397,0.26268711805555556,11859,21340,Review,4189e3e1-4e0a-44f6-b115-d79856ef22d2
+Original single pass,44,false,1,,1.921427,184,81,9.522,253,99,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,21.438145,22.130615142857145,,,,,archived,seed-44
+Guardian,44,true,2,9.794,6.212,404,71,13.943,255,103,5,5,0,0,5,0,2,0,0,0,0,0,0,0,0,23.76391,21.978092857142855,19.888767825809197,0.32485458333333334,11860,21525,Review,438c5279-ecaf-4a03-aec6-a7fca0ae6e40

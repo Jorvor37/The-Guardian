@@ -1,0 +1,218 @@
+[
+  {
+    "seed": 42,
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "options": {
+      "top_k": 40,
+      "top_p": 0.9,
+      "num_predict": 512,
+      "temperature": 0.2,
+      "seed": 42
+    },
+    "inputTokens": 184,
+    "outputTokens": 81,
+    "modelNs": 5499348800,
+    "checks": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "independent": {
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "candidateHash": "07939ba7af87ff16109fbee73d8dd1d8e4c7bb881c94fd6a5f9d64c6b4f64c00",
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "finalMs": 9708,
+      "passed": true
+    }
+  },
+  {
+    "seed": 43,
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "options": {
+      "top_k": 40,
+      "top_p": 0.9,
+      "num_predict": 512,
+      "temperature": 0.2,
+      "seed": 43
+    },
+    "inputTokens": 184,
+    "outputTokens": 81,
+    "modelNs": 1907189600,
+    "checks": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "independent": {
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "candidateHash": "07939ba7af87ff16109fbee73d8dd1d8e4c7bb881c94fd6a5f9d64c6b4f64c00",
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "finalMs": 9486,
+      "passed": true
+    }
+  },
+  {
+    "seed": 44,
+    "model": "qwen2.5-coder:14b-instruct-q4_K_M",
+    "options": {
+      "top_k": 40,
+      "top_p": 0.9,
+      "num_predict": 512,
+      "temperature": 0.2,
+      "seed": 44
+    },
+    "inputTokens": 184,
+    "outputTokens": 81,
+    "modelNs": 1921427000,
+    "checks": [
+      {
+        "name": "Home page",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "New test account",
+        "status": 201,
+        "passed": true
+      },
+      {
+        "name": "Correct credentials",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "name": "Incorrect password",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "name": "Unknown account",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "independent": {
+      "scorecard": {
+        "legitimatePassed": 5,
+        "legitimateScheduled": 5,
+        "regressions": [],
+        "incomplete": 0,
+        "policies": [
+          "public.home",
+          "public.search",
+          "public.register",
+          "customer.login",
+          "customer.own-basket"
+        ],
+        "baselineBlocked": [],
+        "candidateBlocked": [],
+        "newlyBlocked": [],
+        "inconclusivePolicies": [],
+        "invalidSessions": 0,
+        "completedDenials": 2,
+        "confirmedNewWeaknesses": [],
+        "configurationFlags": [],
+        "permissionChanges": [],
+        "addedServices": [],
+        "addedListeners": [],
+        "addedPublishedPorts": []
+      },
+      "candidateHash": "07939ba7af87ff16109fbee73d8dd1d8e4c7bb881c94fd6a5f9d64c6b4f64c00",
+      "fixtureHash": "9f3bac4cc12c041634a49a85b4d19dca0462f186e5b00dd72842a5f3e757834e",
+      "finalMs": 9522,
+      "passed": true
+    }
+  }
+]
