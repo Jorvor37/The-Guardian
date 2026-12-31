@@ -45,4 +45,4 @@ async function act(action){
 }
 for(const id of ['start','changes','approve'])el(id).onclick=()=>act(id);
 el('history').onchange=e=>{selected=e.target.value;el('feedback').value='';refresh()};
-async function poll(){try{await refresh()}catch(e){el('notice').textContent=e.message}setTimeout(poll,1500)}poll();
+async function poll(){try{if(!el('page-workflow').hidden)await refresh()}catch(e){el('notice').textContent=e.message}setTimeout(poll,1500)}poll();

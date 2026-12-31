@@ -574,7 +574,8 @@ const server = createServer(async (req, res) => {
       return res.end(csv);
     }
     if (req.method === 'GET' && !url.pathname.startsWith('/api/')) {
-      const requested = url.pathname === '/' ? 'workflow.html' : decodeURIComponent(url.pathname.slice(1));
+      if (url.pathname === '/workflow.html') { res.writeHead(302, { location: '/#workflow' }); return res.end(); }
+      const requested = url.pathname === '/' ? 'index.html' : decodeURIComponent(url.pathname.slice(1));
       const file = resolve(join(root, 'public', requested));
       if (!file.startsWith(resolve(join(root, 'public')) + '\\') && file !== resolve(join(root, 'public', 'index.html'))) return json(res, 404, { error: 'Not found.' });
       if (!existsSync(file)) return json(res, 404, { error: 'Not found.' });

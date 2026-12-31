@@ -490,9 +490,9 @@ async function runTokenMeterTest() {
   }
 }
 function switchPage(page) {
-  for (const name of ['overview', 'memory', 'system']) $(`#page-${name}`).hidden = name !== page;
+  for (const name of ['overview', 'workflow', 'memory', 'system']) $(`#page-${name}`).hidden = name !== page;
   document.querySelectorAll('.nav').forEach(button => button.classList.toggle('active', button.dataset.page === page));
-  $('#page-title').textContent = ({ overview: 'Experiment overview', memory: 'Feedback loop & prompt memory', system: 'System & requirements' })[page];
+  $('#page-title').textContent = ({ overview: 'Experiment overview', workflow: 'Repair workflow', memory: 'Feedback loop & prompt memory', system: 'System & requirements' })[page];
 }
 async function init() {
   try {
@@ -508,7 +508,7 @@ async function init() {
   setInterval(() => loadRuns().catch(() => setConnection(false, 'Reconnecting')), 2500);
 }
 
-document.querySelectorAll('.nav').forEach(button => button.addEventListener('click', () => switchPage(button.dataset.page)));
+document.querySelectorAll('.nav').forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.page; }));
 $('#method').addEventListener('change', () => { $('#preflight-result').hidden = true; });
 $('#model').addEventListener('change', () => state.providers && renderProviders(state.providers));
 $('#preflight').addEventListener('click', runPreflight);
@@ -522,3 +522,10 @@ $('#refresh-providers').addEventListener('click', () => refreshProviders().catch
 $('#token-meter-test').addEventListener('click', () => runTokenMeterTest().catch(error => showToast(error.message)));
 window.addEventListener('beforeunload', () => state.stream?.close());
 init();
+
+function loadPageFromHash() {
+  const page = location.hash.slice(1);
+  switchPage(['workflow', 'memory', 'system'].includes(page) ? page : 'overview');
+}
+window.addEventListener('hashchange', loadPageFromHash);
+loadPageFromHash();

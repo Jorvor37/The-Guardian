@@ -8,11 +8,14 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/memory.css">
   <script type="module" src="/app.js"></script>
+  <script type="module" src="/workflow.js"></script>
+  <link rel="stylesheet" href="/workflow.css">
 </head>
 <body>
   <aside class="rail" aria-label="Primary navigation">
-    <a class="brand-mark" href="/" title="Repair workflow">G</a>
+    <a class="brand-mark" href="/" title="Experiment overview">G</a>
     <button class="nav active" data-page="overview" aria-label="Experiment overview" title="Overview">▦</button>
+    <button class="nav" data-page="workflow" aria-label="Repair workflow" title="Repair workflow">⇄</button>
     <button class="nav" data-page="memory" aria-label="Feedback loop and prompt memory" title="Prompt memory">↻</button>
     <button class="nav" data-page="system" aria-label="System and requirements" title="System">⚙</button>
     <div class="rail-bottom"><span class="local-dot"></span><span>Local</span></div>
@@ -31,10 +34,7 @@
     </header>
 
     <section id="page-overview" class="page">
-      <div class="notice warn" role="status">
-        <span class="notice-icon">!</span>
-        <div><strong>Research runs are currently blocked at preflight.</strong><span> Docker, reviewed executable case suites, and an isolated runner are not available. TokenMeter is integrated; provider access and requested model identities remain unverified.</span></div>
-      </div>
+      <div class="notice info"><div><strong>Juice Shop login-query pilot</strong><a href="#workflow">Open repair workflow</a> to start a Qwen run, inspect validation results, or review a patch.</div></div>
 
       <div class="layout two-col">
         <section class="panel setup-panel">
@@ -115,6 +115,34 @@
       <div class="demo-strip"><div><strong>Controller plumbing demo</strong><span>Synthetic only. Exercises persistence, event replay, and Stop behavior without accessing a target or model.</span></div><button id="start-demo" class="button demo">Run synthetic demo</button></div>
     </section>
 
+    <section id="page-workflow" class="page" hidden>
+      <div class="layout two-col">
+        <section class="panel setup-panel">
+          <div class="panel-heading"><h2>New repair run</h2><span class="tag">Local Qwen</span></div>
+          <div class="selected-run-card"><strong>Juice Shop v20.2.0</strong><div class="run-meta">Login query · Qwen2.5-Coder 14B</div></div>
+          <label class="field-label" for="budget">Maximum attempts</label>
+          <select id="budget"><option>1</option><option>2</option><option selected>3</option></select>
+          <div class="policy-box"><strong>Acceptance requirement</strong><span id="requirement"></span></div>
+          <button id="start" class="button primary full">Start repair run</button><p id="notice" class="helper" role="status"></p>
+        </section>
+        <section class="panel setup-panel">
+          <div class="panel-heading"><h2>Run status</h2><span id="status" class="tag neutral">Loading</span></div>
+          <label class="field-label" for="history">Run history</label><select id="history"></select>
+          <h3 class="subheading">Activity</h3><ol id="events" class="activity-list"></ol>
+        </section>
+      </div>
+      <div class="layout two-col">
+        <section class="panel"><div class="panel-heading"><h2>Validation results</h2></div>
+          <div id="final-summary"></div><div id="attempts"></div>
+          <details id="final-evidence" hidden><summary>Independent final evaluation</summary><pre id="final-json"></pre></details>
+        </section>
+        <section class="panel" id="review" hidden><div class="panel-heading"><h2>Local merge request</h2></div>
+          <p class="run-meta" id="commit"></p><pre id="diff"></pre>
+          <label class="field-label" for="feedback">Reviewer feedback</label><textarea id="feedback" rows="3"></textarea>
+          <div class="form-footer"><button id="changes" class="button secondary">Request changes</button><button id="approve" class="button primary">Approve &amp; merge locally</button></div>
+        </section>
+      </div>
+    </section>
     <section id="page-memory" class="page" hidden>
       <div class="notice info"><span class="notice-icon">i</span><div><strong>Prompt memory versions researcher drafts.</strong><span> No provider invocations or agent-generated revisions are recorded in this build. Stable policy and limits cannot be edited here.</span></div></div>
       <div class="layout two-col memory-grid">
